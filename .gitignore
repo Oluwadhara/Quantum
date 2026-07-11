@@ -1,0 +1,60 @@
+data
+
+# Virtual Environment
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# PyTorch
+*.pth
+checkpoints/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment Variables
+.env
+venv/
+venv
+.venv
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# PyTorch checkpoints
+*.pth
+*.pt
+checkpoints/
+
+# Archives
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# PyTorch
+*.pth
+*.pt
+
+# Archives
+*.zip
