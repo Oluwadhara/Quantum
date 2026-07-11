@@ -192,8 +192,6 @@ class QuantumStegoDataset(Dataset):
 
             "image": image_tensor,
 
-            "cover_image": cover_image,
-
             "payload": payload_tensor,
 
             "message": message,

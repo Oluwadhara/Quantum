@@ -288,7 +288,9 @@ class Trainer:
         )
         """
 
-        cover_images, payloads = batch
+        cover_images = batch["image"]
+
+        payloads = batch["payload"]
 
         cover_images = cover_images.to(
 
@@ -344,9 +346,26 @@ class Trainer:
 
         )
 
+        import time
+
+        start = time.time()
+
+        outputs = self.model(
+            cover_images,
+            payloads
+        )
+
+        print(f"Forward: {time.time() - start:.2f}s")
+
+        start = time.time()
+
         losses["total_loss"].backward()
 
+        print(f"Backward: {time.time() - start:.2f}s")
+
         self.optimizer.step()
+
+        
 
         return {
 
@@ -781,4 +800,3 @@ class Trainer:
         )
 
         print("=" * 60)
-

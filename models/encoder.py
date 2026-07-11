@@ -1167,6 +1167,14 @@ class Encoder(nn.Module):
         # Payload Injection
         # ----------------------------------
 
+        print("\nImage feature shape:")
+        print(deepest_features.shape)
+
+        print("\nPayload pyramid:")
+        print("p1:", payload_pyramid[0].shape)
+        print("p2:", payload_pyramid[1].shape)
+        print("p3:", payload_pyramid[2].shape)
+
         fused_features = self.progressive_fusion(
 
             deepest_features,
@@ -1176,6 +1184,14 @@ class Encoder(nn.Module):
             stage=3
 
         )
+
+        print("\nImage feature shape:")
+        print(deepest_features.shape)
+
+        print("\nPayload pyramid:")
+        print("p1:", payload_pyramid[0].shape)
+        print("p2:", payload_pyramid[1].shape)
+        print("p3:", payload_pyramid[2].shape)
 
         # ----------------------------------
         # Predict residual

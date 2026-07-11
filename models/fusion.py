@@ -348,16 +348,8 @@ class FusionRefinement(nn.Module):
 # ----------------------------------------------------
 
 class PayloadPyramid(nn.Module):
-    """
-    Creates multi-scale payload representations.
-
-    Instead of using the exact same payload feature map
-    throughout the encoder, progressively reduce the
-    channel dimension for different encoder stages.
-    """
 
     def __init__(self, base_channels=64):
-
         super().__init__()
 
         self.level1 = Conv1x1(
@@ -365,14 +357,20 @@ class PayloadPyramid(nn.Module):
             base_channels
         )
 
-        self.level2 = Conv1x1(
-            base_channels,
-            base_channels // 2
+        self.level2 = nn.Sequential(
+            nn.AvgPool2d(2),          # 32 -> 16
+            Conv1x1(
+                base_channels,
+                base_channels // 2
+            )
         )
 
-        self.level3 = Conv1x1(
-            base_channels,
-            base_channels // 4
+        self.level3 = nn.Sequential(
+            nn.AvgPool2d(4),          # 32 -> 8
+            Conv1x1(
+                base_channels,
+                base_channels // 4
+            )
         )
 
     def forward(self, payload):
@@ -384,8 +382,6 @@ class PayloadPyramid(nn.Module):
         p3 = self.level3(payload)
 
         return p1, p2, p3
-
-
 # ----------------------------------------------------
 # Progressive Fusion Stage
 # ----------------------------------------------------
