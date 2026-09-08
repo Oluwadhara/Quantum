@@ -86,17 +86,13 @@ print("Loading Model...")
 model = StegoModel().to(DEVICE)
 
 checkpoint = torch.load(
-
     CHECKPOINT,
-
     map_location=DEVICE
-
 )
 
 model.load_state_dict(
-
-    checkpoint["model_state_dict"]
-
+    checkpoint["model_state_dict"],
+    strict=False
 )
 
 model.eval()
@@ -352,6 +348,13 @@ print()
 # ----------------------------------------------------
 # Recover Encrypted Package
 # ----------------------------------------------------
+
+print("\nPayload Match:")
+print(torch.equal(payload_tensor.cpu(), recovered_bits.cpu()))
+
+num_errors = (payload_tensor.cpu() != recovered_bits.cpu()).sum()
+
+print("Bit Errors:", num_errors.item())
 
 print("Recovering Encrypted Package...")
 

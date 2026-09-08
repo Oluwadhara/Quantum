@@ -23,6 +23,8 @@ import torch.nn as nn
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import CosineAnnealingLR
 
+from pathlib import Path
+
 class Trainer:
     """
     Handles training and validation
@@ -49,6 +51,10 @@ class Trainer:
 
     ):
 
+        Path("checkpoints").mkdir(
+            exist_ok=True
+        )
+
         self.model = model
 
         self.train_loader = train_loader
@@ -58,7 +64,6 @@ class Trainer:
         self.device = torch.device(device)
 
         self.model.to(self.device)
-
         # ---------------------------------
         # Optimizer
         # ---------------------------------
@@ -788,6 +793,26 @@ class Trainer:
                     validation_loss
 
                 )
+
+            # -----------------------------
+            # Save latest checkpoint
+            # -----------------------------
+
+            torch.save(
+
+                {
+
+                    "epoch": epoch,
+
+                    "model_state_dict": self.model.state_dict(),
+
+                    "optimizer_state_dict": self.optimizer.state_dict(),
+
+                },
+
+                "checkpoints/latest.pt"
+
+            )
 
         print()
 

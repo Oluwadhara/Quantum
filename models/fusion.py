@@ -120,6 +120,16 @@ class FeatureFusion(nn.Module):
         payload_features
 
     ):
+        # import torch.nn.functional as F
+
+        # if payload_features.shape[2:] != image_features.shape[2:]:
+
+        #     payload_features = F.interpolate(
+        #         payload_features,
+        #         size=image_features.shape[2:],
+        #         mode="bilinear",
+        #         align_corners=False
+        #     )
 
         x = torch.cat(
 
@@ -347,39 +357,79 @@ class FusionRefinement(nn.Module):
 # Payload Feature Pyramid
 # ----------------------------------------------------
 
+# class PayloadPyramid(nn.Module):
+
+#     def __init__(self, base_channels=64):
+#         super().__init__()
+
+#         self.level1 = Conv1x1(
+#             base_channels,
+#             base_channels
+#         )
+
+#         self.level2 = nn.Sequential(
+#             nn.AvgPool2d(2),          # 32 -> 16
+#             Conv1x1(
+#                 base_channels,
+#                 base_channels // 2
+#             )
+#         )
+
+#         self.level3 = nn.Sequential(
+#             nn.AvgPool2d(4),          # 32 -> 8
+#             Conv1x1(
+#                 base_channels,
+#                 base_channels // 4
+#             )
+#         )
+
+#     def forward(self, payload):
+
+#         p1 = self.level1(payload)
+
+#         p2 = self.level2(payload)
+
+#         p3 = self.level3(payload)
+
+#         return p1, p2, p3
+
+import torch.nn.functional as F
+
 class PayloadPyramid(nn.Module):
 
     def __init__(self, base_channels=64):
         super().__init__()
 
-        self.level1 = Conv1x1(
-            base_channels,
-            base_channels
-        )
+        self.level1 = Conv1x1(base_channels, base_channels)
+        self.level2 = Conv1x1(base_channels, base_channels // 2)
+        self.level3 = Conv1x1(base_channels, base_channels // 4)
 
-        self.level2 = nn.Sequential(
-            nn.AvgPool2d(2),          # 32 -> 16
-            Conv1x1(
-                base_channels,
-                base_channels // 2
-            )
-        )
-
-        self.level3 = nn.Sequential(
-            nn.AvgPool2d(4),          # 32 -> 8
-            Conv1x1(
-                base_channels,
-                base_channels // 4
-            )
-        )
-
-    def forward(self, payload):
+    def forward(self, payload, target_size):
 
         p1 = self.level1(payload)
-
         p2 = self.level2(payload)
-
         p3 = self.level3(payload)
+
+        p1 = F.interpolate(
+            p1,
+            size=target_size,
+            mode="bilinear",
+            align_corners=False
+        )
+
+        p2 = F.interpolate(
+            p2,
+            size=target_size,
+            mode="bilinear",
+            align_corners=False
+        )
+
+        p3 = F.interpolate(
+            p3,
+            size=target_size,
+            mode="bilinear",
+            align_corners=False
+        )
 
         return p1, p2, p3
 # ----------------------------------------------------
